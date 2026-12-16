@@ -1,0 +1,8 @@
+{"id": 0, "instruction": "Write a complete deterministic policy for Montezuma's Revenge. Maximize raw game score."}
+{"id": 1, "instruction": "Write a policy that finds the first key and earns the first positive score."}
+{"id": 2, "instruction": "Write a pixel-driven policy that explores the starting room systematically without getting stuck."}
+{"id": 3, "instruction": "Write a policy that detects the player, platforms, ladders, enemies, and exits from the frames."}
+{"id": 4, "instruction": "Write a finite-state controller with hysteresis and memory to navigate rooms safely."}
+{"id": 5, "instruction": "Write a policy that balances exploration, survival, and progress toward the first room exit."}
+{"id": 6, "instruction": "Write a policy that uses frame differences to detect movement and recover when blocked."}
+{"id": 7, "instruction": "Write a policy that keeps moving with purpose and avoids repeating the same action forever."}

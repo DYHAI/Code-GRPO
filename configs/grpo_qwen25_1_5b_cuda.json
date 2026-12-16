@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "output_dir": "runs/code-grpo-qwen25-1.5b-cuda",
+  "env_config": "configs/default.json",
+  "prompts": "configs/grpo_prompts.jsonl",
+  "dtype": "bfloat16",
+  "model_init_kwargs": {
+    "attn_implementation": "sdpa"
+  },
+  "grpo": {
+    "num_generations": 4,
+    "max_completion_length": 1024,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "max_steps": 500,
+    "learning_rate": 0.00001,
+    "lr_scheduler_type": "constant",
+    "optim": "adamw_torch_fused",
+    "bf16": true,
+    "fp16": false,
+    "use_vllm": false,
+    "beta": 0.02,
+    "loss_type": "grpo",
+    "scale_rewards": "group",
+    "reward_weights": [1.0, 2.0, 0.25],
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "activation_checkpointing": true,
+    "use_cache": false,
+    "logging_steps": 1,
+    "save_steps": 50,
+    "save_total_limit": 3,
+    "report_to": [],
+    "seed": 42
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "verifier": {
+    "seeds": [0, 1],
+    "max_steps": 512,
+    "target_score": 100.0,
+    "timeout_seconds": 12.0,
+    "cache_size": 256
+  }
+}
